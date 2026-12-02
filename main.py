@@ -11,7 +11,10 @@ moment it stops helping (not a description of one), it lands a real
 laugh through a small act of betrayal (the device calmly decides
 the driver lives at the roundabout now), and it uses a fresh,
 specific detail (nine minutes circling a roundabout) instead of the
-stale recalculating joke. The gate only accepts UTF-8 text of 1 to
+stale recalculating joke. The joke lands because the GPS stops
+navigating and starts assigning real estate: after nine minutes
+of circling, it gives up on directions and hands the driver a
+new address. The gate only accepts UTF-8 text of 1 to
 200 characters, so the entry is validated against those bounds
 before it is written.
 """
@@ -25,6 +28,8 @@ ENTRY = (
 )
 
 
+# Gate: the entry must be a single line of 1 to 200 characters,
+# non-empty and not only whitespace, or it is rejected here.
 def validate_entry(text):
     """Check the line against the gate: one line, 1-200 chars."""
     if not 1 <= len(text) <= 200:
@@ -48,6 +53,8 @@ def write_entry(output_dir):
 
 
 def main():
+    # The harness sets MAKEFUN_OUTPUT_DIR; default /output keeps
+    # local runs working without any environment setup.
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     write_entry(output_dir)
 
